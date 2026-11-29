@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>overtrustless.dev</title>
+<meta name="theme-color" content="#100e16">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Outfit;src:url(/fonts/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@property --neon{syntax:'<color>';inherits:true;initial-value:#ff5c8a}
+@property --glow{syntax:'<number>';inherits:true;initial-value:1}
+html,body{height:100%;margin:0}
+body{
+  background:#100e16;display:grid;place-items:center;
+  font-family:Outfit,system-ui,sans-serif;
+}
+p{
+  --t:calc(var(--glow) * 1px);
+  margin:0;color:#fff;
+  font-size:15px;font-weight:600;letter-spacing:.32em;text-transform:lowercase;
+  padding-left:.32em; /* compensa o espaçamento da última letra */
+  text-shadow:
+    0 0 calc(var(--t) * 2) var(--neon),
+    0 0 calc(var(--t) * 6) var(--neon),
+    0 0 calc(var(--t) * 12) color-mix(in srgb,var(--neon) 55%,transparent);
+  animation:cor 12s linear infinite,pisca 9s linear infinite;
+}
+@keyframes cor{
+  0%,100%{--neon:#ff5c8a}
+  25%{--neon:#3ee6c4}
+  50%{--neon:#ffd23f}
+  75%{--neon:#8b6cff}
+}
+@keyframes pisca{
+  0%{--glow:0}
+  3%{--glow:.8} 4%{--glow:.1} 6%{--glow:1}
+  40%{--glow:1.1} 60%{--glow:.8}
+  70%{--glow:1} 71%{--glow:.2} 72%{--glow:1}
+  90%{--glow:1}
+  95%,100%{--glow:0}
+}
+@media (prefers-reduced-motion:reduce){p{animation:none}}
+</style>
+</head>
+<body>
+<p>coming soon</p>
+</body>
+</html>
